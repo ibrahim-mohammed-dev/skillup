@@ -1,0 +1,155 @@
+/* ============================
+   FEATURES v2
+   ============================ */
+.features {
+  padding: var(--section-pad);
+  background: var(--surface);
+  position: relative;
+  overflow: hidden;
+}
+.features::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gray-200), transparent);
+}
+.features::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0; left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gray-200), transparent);
+}
+
+/* ── Grid ── */
+.features__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* ── Card ── */
+.fcard {
+  position: relative;
+  background: white;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--r-xl);
+  padding: 36px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+  cursor: default;
+  transition:
+    border-color var(--t-base) var(--ease),
+    box-shadow   var(--t-base) var(--ease),
+    transform    var(--t-slow) var(--ease-spring);
+}
+.fcard:hover {
+  border-color: var(--primary-light);
+  box-shadow: var(--shadow-blue);
+  transform: translateY(-8px) scale(1.01);
+}
+
+/* Gradient glow on hover */
+.fcard__glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--primary-pale), transparent 55%);
+  opacity: 0;
+  transition: opacity var(--t-base) var(--ease);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.fcard:hover .fcard__glow { opacity: 1; }
+
+/* Left-side accent bar */
+.fcard::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 3px; height: 0;
+  background: linear-gradient(180deg, var(--primary), var(--primary-light));
+  border-radius: 0 var(--r-xl) var(--r-xl) 0;
+  transition: height 0.4s var(--ease);
+}
+.fcard:hover::before { height: 100%; }
+
+/* ── Icon ── */
+.fcard__icon-ring {
+  width: 64px; height: 64px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--primary-pale), #e0e7ff);
+  display: grid;
+  place-items: center;
+  transition: all 0.4s var(--ease-spring);
+  position: relative;
+  z-index: 1;
+}
+.fcard:hover .fcard__icon-ring {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  transform: rotate(-5deg) scale(1.08);
+  box-shadow: 0 8px 24px rgba(26,86,219,0.3);
+}
+.fcard__icon-bg { display: contents; }
+.fcard__icon {
+  font-size: 1.65rem;
+  display: block;
+  transition: filter var(--t-base) var(--ease), transform var(--t-base) var(--ease);
+}
+.fcard:hover .fcard__icon {
+  filter: brightness(0) invert(1);
+  transform: scale(1.1);
+}
+
+/* ── Text ── */
+.fcard__title {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--gray-900);
+  letter-spacing: -0.01em;
+  position: relative;
+  z-index: 1;
+}
+.fcard__desc {
+  font-size: 0.9rem;
+  color: var(--gray-500);
+  line-height: 1.8;
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Footer link ── */
+.fcard__footer {
+  padding-top: 12px;
+  border-top: 1px solid var(--gray-100);
+  position: relative;
+  z-index: 1;
+}
+.fcard__link {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+  opacity: 0;
+  transform: translateX(8px);
+  display: inline-block;
+  transition: opacity var(--t-base), transform var(--t-base);
+  font-family: var(--font-heading);
+}
+.fcard:hover .fcard__link {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ============================
+   RESPONSIVE
+   ============================ */
+@media (max-width: 1080px) {
+  .features__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .features__grid { grid-template-columns: 1fr; gap: 14px; }
+  .fcard { padding: 28px 22px 22px; }
+}

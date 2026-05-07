@@ -1,0 +1,265 @@
+/* ============================
+   PRICING v2
+   ============================ */
+.pricing {
+  padding: var(--section-pad);
+  background: var(--dark-bg);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Dark background ── */
+.pricing__bg { position: absolute; inset: 0; pointer-events: none; }
+.pricing__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+}
+.pricing__orb--1 {
+  width: 600px; height: 600px;
+  background: rgba(26,86,219,0.2);
+  top: -100px; right: -100px;
+  animation: float-slow 10s ease-in-out infinite;
+}
+.pricing__orb--2 {
+  width: 400px; height: 400px;
+  background: rgba(124,58,237,0.15);
+  bottom: -80px; left: -80px;
+  animation: float-slow 8s ease-in-out 2s infinite reverse;
+}
+
+/* Badge override for dark */
+.pricing__badge-pill {
+  background: rgba(26,86,219,0.25);
+  color: #93c5fd;
+  border-color: rgba(26,86,219,0.3);
+}
+
+/* ── Layout ── */
+.pricing__layout {
+  display: grid;
+  grid-template-columns: 460px 1fr;
+  gap: 48px;
+  align-items: start;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Main card ── */
+.pcard {
+  position: relative;
+  border-radius: var(--r-2xl);
+  overflow: hidden;
+}
+
+/* Animated gradient border */
+.pcard__border-glow {
+  position: absolute;
+  inset: -2px;
+  border-radius: var(--r-2xl);
+  background: linear-gradient(135deg, #1a56db, #7c3aed, #f97316, #1a56db);
+  background-size: 300% 300%;
+  animation: border-dance 4s ease infinite;
+  z-index: 0;
+}
+
+.pcard__inner {
+  position: relative;
+  z-index: 1;
+  background: var(--dark-surface);
+  border-radius: calc(var(--r-2xl) - 2px);
+  padding: 40px 36px 32px;
+}
+
+/* Head */
+.pcard__head { margin-bottom: 24px; }
+.pcard__badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--primary), #7c3aed);
+  color: white;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 16px;
+  border-radius: var(--r-full);
+  margin-bottom: 12px;
+  font-family: var(--font-heading);
+}
+.pcard__name {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: white;
+  font-family: var(--font-heading);
+}
+
+/* Price */
+.pcard__price-block { margin-bottom: 28px; }
+.pcard__old-price {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.pcard__old-price s { font-size: 1rem; color: rgba(255,255,255,0.3); }
+.pcard__saving {
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(249,115,22,0.2);
+  color: #fb923c;
+  padding: 3px 10px;
+  border-radius: var(--r-full);
+  border: 1px solid rgba(249,115,22,0.3);
+  font-family: var(--font-heading);
+}
+.pcard__price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  direction: ltr;
+  justify-content: flex-end;
+}
+.pcard__amount {
+  font-size: 4.5rem;
+  font-weight: 900;
+  color: white;
+  font-family: var(--font-heading);
+  line-height: 1;
+  background: linear-gradient(135deg, white, #93c5fd);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.pcard__price-info { display: flex; flex-direction: column; padding-bottom: 8px; }
+.pcard__currency { font-size: 1.1rem; font-weight: 700; color: rgba(255,255,255,0.7); }
+.pcard__period { font-size: 0.75rem; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+/* Divider */
+.pcard__divider {
+  height: 1px;
+  background: rgba(255,255,255,0.08);
+  margin-bottom: 24px;
+}
+
+/* Features */
+.pcard__features {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-bottom: 32px;
+}
+.pcard__feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.92rem;
+  color: rgba(255,255,255,0.8);
+}
+.pcard__check {
+  width: 22px; height: 22px;
+  background: rgba(34,197,94,0.18);
+  color: #4ade80;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  border: 1px solid rgba(34,197,94,0.3);
+}
+
+/* CTA */
+.pcard__cta {
+  width: 100%;
+  padding: 18px;
+  font-size: 1.06rem;
+  border-radius: var(--r-lg);
+  margin-bottom: 16px;
+  letter-spacing: 0.01em;
+}
+.pcard__trust {
+  text-align: center;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.35);
+  line-height: 1.6;
+}
+
+/* ── Side benefits ── */
+.pricing__benefits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-content: start;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: var(--r-lg);
+  transition: background var(--t-base), border-color var(--t-base), transform var(--t-slow) var(--ease-spring);
+}
+.benefit-item:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(26,86,219,0.4);
+  transform: translateY(-3px);
+}
+.benefit-item__icon {
+  font-size: 1.3rem;
+  width: 40px; height: 40px;
+  background: rgba(26,86,219,0.2);
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.benefit-item__title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: white;
+  font-family: var(--font-heading);
+  margin-bottom: 3px;
+}
+.benefit-item__desc { font-size: 0.78rem; color: rgba(255,255,255,0.45); line-height: 1.5; }
+
+/* ── Urgency strip ── */
+.pricing__urgency {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 32px;
+  padding: 14px 24px;
+  background: rgba(249,115,22,0.1);
+  border: 1px solid rgba(249,115,22,0.25);
+  border-radius: var(--r-full);
+  max-width: 520px;
+  margin: 32px auto 0;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.7);
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-heading);
+}
+.pricing__urgency-dot {
+  width: 8px; height: 8px;
+  background: #f97316;
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: pulse-dot 1.5s ease infinite;
+}
+
+/* ============================
+   RESPONSIVE
+   ============================ */
+@media (max-width: 960px) {
+  .pricing__layout { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+  .pricing__benefits { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .pcard__inner { padding: 30px 24px 26px; }
+  .pcard__amount { font-size: 3.5rem; }
+  .pricing__benefits { grid-template-columns: 1fr; }
+}
